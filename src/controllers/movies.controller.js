@@ -41,4 +41,14 @@ async function update(req, res) {
   res.status(200).json({ data: movie });
 }
 
-module.exports = { list, getOne, create, replace, update };
+async function remove(req, res) {
+  const deletedMovie = await movieModel.remove(req.params.id);
+  if (!deletedMovie) {
+    return res
+      .status(404)
+      .json({ error: { status: 404, message: "Movie not found" } });
+  }
+  res.status(204).end();
+}
+
+module.exports = { list, getOne, create, replace, update, remove };

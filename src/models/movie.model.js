@@ -2,6 +2,7 @@ const fs = require("fs/promises");
 const path = require("path");
 const crypto = require("crypto");
 const { read } = require("fs");
+const { sendNoContent } = require("../utils");
 const MIN_YEAR = 1888;
 const MIN_RATING = 0;
 const MAX_RATING = 10;
@@ -148,4 +149,26 @@ async function update(id, data) {
   return movies[index];
 }
 
-module.exports = { findAll, findById, create, validateMovie, replace, update };
+async function remove(id) {
+  const movies = await readAll();
+  const index = movies.findIndex((item) => item.id === id);
+
+  if (index === -1) {
+    return false;
+  }
+
+  movies.splice(index, 1);
+  await writeAll(movies);
+
+  return true;
+}
+
+module.exports = {
+  findAll,
+  findById,
+  create,
+  validateMovie,
+  replace,
+  update,
+  remove,
+};
