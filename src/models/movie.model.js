@@ -32,4 +32,11 @@ async function findAll(genre) {
   return movies;
 }
 
-module.exports = { findAll };
+async function findById(id) {
+  let movies = await readAll();
+  let movie = movies.find((item) => item.id === id);
+
+  return movie;
+}
+
+module.exports = { findAll, findById };

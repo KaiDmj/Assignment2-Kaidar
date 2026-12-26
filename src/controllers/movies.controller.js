@@ -5,5 +5,14 @@ async function list(req, res) {
 
   res.status(200).json({ count: movies.length, data: movies });
 }
+async function getOne(req, res) {
+  const movie = await movieModel.findById(req.params.id);
+  if (!movie) {
+    return res
+      .status(404)
+      .json({ error: { status: 404, message: "Movie not found" } });
+  }
+  res.status(200).json({ data: movie });
+}
 
-module.exports = { list };
+module.exports = { list, getOne };

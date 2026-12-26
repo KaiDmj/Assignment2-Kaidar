@@ -5,4 +5,6 @@ const router = express.Router();
 
 router.get("/", movieController.list);
 
+router.get("/:id", movieController.getOne);
+
 module.exports = router;
