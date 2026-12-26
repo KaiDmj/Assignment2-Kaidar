@@ -12,4 +12,6 @@ router.post("/", validate, movieController.create);
 
 router.put("/:id", validate, movieController.replace);
 
+router.patch("/:id", validate, movieController.update);
+
 module.exports = router;

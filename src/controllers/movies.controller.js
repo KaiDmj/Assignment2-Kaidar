@@ -31,4 +31,14 @@ async function replace(req, res) {
   res.status(201).json({ data: movie });
 }
 
-module.exports = { list, getOne, create, replace };
+async function update(req, res) {
+  const movie = await movieModel.update(req.params.id, req.body);
+  if (!movie) {
+    return res
+      .status(404)
+      .json({ error: { status: 404, message: "Movie not found" } });
+  }
+  res.status(200).json({ data: movie });
+}
+
+module.exports = { list, getOne, create, replace, update };

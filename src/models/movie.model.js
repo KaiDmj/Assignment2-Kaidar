@@ -130,4 +130,22 @@ async function replace(id, data) {
   return movies[index];
 }
 
-module.exports = { findAll, findById, create, validateMovie, replace };
+async function update(id, data) {
+  const movies = await readAll();
+  const index = movies.findIndex((item) => item.id === id);
+
+  if (index === -1) {
+    return undefined;
+  }
+
+  movies[index] = {
+    ...movies[index],
+    ...data,
+    updatedAt: new Date().toISOString(),
+  };
+  await writeAll(movies);
+
+  return movies[index];
+}
+
+module.exports = { findAll, findById, create, validateMovie, replace, update };
