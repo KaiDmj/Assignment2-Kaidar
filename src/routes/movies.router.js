@@ -10,4 +10,6 @@ router.get("/:id", movieController.getOne);
 
 router.post("/", validate, movieController.create);
 
+router.put("/:id", validate, movieController.replace);
+
 module.exports = router;

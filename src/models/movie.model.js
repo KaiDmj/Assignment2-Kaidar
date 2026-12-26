@@ -1,6 +1,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const crypto = require("crypto");
+const { read } = require("fs");
 const MIN_YEAR = 1888;
 const MIN_RATING = 0;
 const MAX_RATING = 10;
@@ -109,4 +110,24 @@ function validateMovie(body, { partial = false } = {}) {
   return { errors, data };
 }
 
-module.exports = { findAll, findById, create, validateMovie };
+async function replace(id, data) {
+  const movies = await readAll();
+  const index = movies.findIndex((item) => item.id === id);
+
+  if (index === -1) {
+    return undefined;
+  }
+
+  const old = movies[index];
+  movies[index] = {
+    id: old.id,
+    ...data,
+    createdAt: old.createdAt,
+    updatedAt: new Date().toISOString(),
+  };
+  await writeAll(movies);
+
+  return movies[index];
+}
+
+module.exports = { findAll, findById, create, validateMovie, replace };
