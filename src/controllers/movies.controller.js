@@ -1,5 +1,26 @@
 const movieModel = require("../models/movie.model");
 
+function info(req, res) {
+  res.status(200).json({
+    data: {
+      fullName: "Kaidar Demezhan",
+      group: "SE-2533",
+      variant: 2,
+      resource: "movies",
+      endpoints: [
+        "GET /",
+        "GET /api/movies",
+        "GET /api/movies?genre=<value>",
+        "GET /api/movies/:id",
+        "POST /api/movies",
+        "PUT /api/movies/:id",
+        "PATCH /api/movies/:id",
+        "DELETE /api/movies/:id",
+      ],
+    },
+  });
+}
+
 async function list(req, res) {
   const movies = await movieModel.findAll(req.query.genre);
 
@@ -51,4 +72,4 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, getOne, create, replace, update, remove };
+module.exports = { list, getOne, create, replace, update, remove, info };
