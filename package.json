@@ -1,0 +1,10 @@
+{
+  "name": "back-end_assignment1_kaidar_demezhan",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+  "start": "node src/server.js",
+  "dev": "node --watch src/server.js"
+  }
+}
