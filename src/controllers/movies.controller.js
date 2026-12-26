@@ -15,4 +15,10 @@ async function getOne(req, res) {
   res.status(200).json({ data: movie });
 }
 
-module.exports = { list, getOne };
+async function create(req, res) {
+  const movie = await movieModel.create(req.body);
+  res.set("Location", "/api/movies/${movie.id}");
+  res.status(201).json({ data: movie });
+}
+
+module.exports = { list, getOne, create };

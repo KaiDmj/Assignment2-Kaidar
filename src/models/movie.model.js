@@ -1,5 +1,6 @@
 const fs = require("fs/promises");
 const path = require("path");
+const crypto = require("crypto");
 
 const DATA_FILE = path.join(__dirname, "..", "..", "data", "movies.json");
 
@@ -39,4 +40,20 @@ async function findById(id) {
   return movie;
 }
 
-module.exports = { findAll, findById };
+async function create(data) {
+  const now = new Date().toISOString();
+  const movie = {
+    id: crypto.randomUUID(),
+    ...data,
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  const movies = await readAll();
+  movies.push(movie);
+  await writeAll(movies);
+
+  return movie;
+}
+
+module.exports = { findAll, findById, create };
